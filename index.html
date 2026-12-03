@@ -633,16 +633,13 @@ var CFG={
   "E-commerce & Brand":[{name:"Shopee",mark:"S",bg:"#EE4D2D",fg:"#fff",lv:3,logo:"images/tools/shopee.svg"},{name:"TikTok Shop",mark:"Tt",bg:"#000",fg:"#fff",ring:"#25F4EE",lv:2,logo:"images/tools/tiktok-shop.svg"},{name:"Tokopedia",mark:"T",bg:"#03AC0E",fg:"#fff",lv:2,logo:"images/tools/tokopedia.svg"},{name:"Meta",mark:"\u221E",bg:"#0866FF",fg:"#fff",lv:2,logo:"images/tools/meta.svg"}]
  },
  videos:[
-  {title:"Tour Review",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/C8LHAMIZUnU",vertical:true},
-  {title:"Into The National Museum",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/wmU5UUAiAjA",vertical:true},
-  {title:"Proclamation Museum",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/0IabA-SLmiQ",vertical:true},
-  {title:"Satu dari Keberagaman Bangsa Indonesia",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/kWlyWGPB_1k",vertical:true},
-  {title:"Merdeka dengan Menghapus Pola Pikir Buruk",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/t_sINP111cw",vertical:true},
-  {title:"Sumpah Pemuda dan Kemerdekaan",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/SWQbvOmjzNA",vertical:true},
   {title:"Masjid Istiqlal",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/Lu9yt84iJt4",vertical:true},
-  {title:"Trailer Napak Tilas On The Spot",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/WK_iifKjfR4",vertical:true},
-  {title:"Menarik Hikmah dari Peristiwa Sejarah",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/JX-Qw3LGwn0",vertical:true},
-  {title:"Bangga Menjadi Bangsa Indonesia",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/akmAzjbjuCM",vertical:true},
+  {title:"Satu dari Keberagaman Bangsa Indonesia",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/kWlyWGPB_1k",vertical:true},
+  {title:"Museum Proklamasi",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/0IabA-SLmiQ",vertical:true},
+  {title:"Menjelajahi Museum Nasional",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/wmU5UUAiAjA",vertical:true},
+  {title:"Trailer Napak Tilas Langsung di Lokasi",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/WK_iifKjfR4",vertical:true},
+  {title:"Video Instagram 1",sub:"Instagram",src:"https://www.instagram.com/p/DdLF3wtM_Eu/",vertical:true},
+  {title:"Video Instagram 2",sub:"Instagram",src:"https://www.instagram.com/p/DgelGP5veav/",vertical:true},
   // {title:"",sub:"",src:"videos/a.mp4 atau link YouTube",poster:"images/cover.jpg",vertical:false}
  ],
  partners:[
@@ -710,8 +707,8 @@ var cds=document.querySelectorAll(".cd");
 var waHref="https://wa.me/"+CFG.phone.replace(/\D/g,"")+"?text="+encodeURIComponent("Halo Anjaya, saya tertarik untuk bekerja sama.");
 cds[0].querySelectorAll("a").forEach(function(a){a.href=waHref;a.target="_blank";a.rel="noopener"});cds[0].querySelector("a").textContent=CFG.phoneShow;
 cds[1].querySelectorAll("a").forEach(function(a){a.href="mailto:"+CFG.email;a.addEventListener("click",function(e){if(matchMedia("(hover:hover) and (pointer:fine)").matches){e.preventDefault();window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CFG.email),"_blank","noopener")}})});cds[1].querySelector("a").textContent=CFG.email;
-if(CFG.videos.length)document.getElementById("vids").innerHTML=CFG.videos.map(function(v){var m=v.src.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/),ar=v.vertical?"9/16":"16/9",mx="",
- md=m?'<iframe src="https://www.youtube.com/embed/'+m[1]+'" style="width:100%;aspect-ratio:'+ar+';'+mx+'border:0;display:block" allowfullscreen loading="lazy"></iframe>':'<video controls preload="metadata" playsinline'+(v.poster?' poster="'+v.poster+'"':'')+' src="'+v.src+'" style="width:100%;aspect-ratio:'+ar+';'+mx+'object-fit:contain;background:#000;display:block"></video>';
+if(CFG.videos.length)document.getElementById("vids").innerHTML=CFG.videos.map(function(v){var ig=v.src.match(/instagram\.com\/(?:p|reel)\/([\w-]+)/),m=ig?null:v.src.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/),ar=v.vertical?"9/16":"16/9",mx="",
+ md=ig?'<iframe src="https://www.instagram.com/p/'+ig[1]+'/embed" style="width:100%;aspect-ratio:9/16;min-height:480px;border:0;display:block;background:#fff" allowfullscreen loading="lazy" scrolling="no"></iframe>':m?'<iframe src="https://www.youtube.com/embed/'+m[1]+'" style="width:100%;aspect-ratio:'+ar+';'+mx+'border:0;display:block" allowfullscreen loading="lazy"></iframe>':'<video controls preload="metadata" playsinline'+(v.poster?' poster="'+v.poster+'"':'')+' src="'+v.src+'" style="width:100%;aspect-ratio:'+ar+';'+mx+'object-fit:contain;background:#000;display:block"></video>';
  return '<div class="vid'+(v.vertical?'':' wide')+'">'+md+'<div class="t">'+(v.title||"")+'<small>'+(v.sub||"")+'</small></div></div>'}).join("");
 var ts=document.getElementById("toast"),tm;
 document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(function(){}).then(function(){ts.textContent=v+" disalin";ts.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){ts.classList.remove("on")},1800)})})});
