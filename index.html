@@ -604,7 +604,8 @@ var CFG={
     ["images/onlineshop-campaign-12.webp", 1500, 987],
     ["images/onlineshop-campaign-13.webp", 1000, 1000],
     ["images/onlineshop-campaign-14.webp", 1024, 1024],
-    ["images/onlineshop-campaign-15.webp", 1024, 1024]
+    ["images/onlineshop-campaign-15.webp", 1024, 1024],
+    ["images/onlineshop-campaign-16.webp", 1500, 987]
    ]},
   {title:"Social Media Feed",
    desc:"Feed dan story yang konsisten dan nyaman dilihat: menonjolkan produk, membangun suasana brand, dan menjaga akun tetap aktif.",
@@ -633,13 +634,13 @@ var CFG={
   "E-commerce & Brand":[{name:"Shopee",mark:"S",bg:"#EE4D2D",fg:"#fff",lv:3,logo:"images/tools/shopee.svg"},{name:"TikTok Shop",mark:"Tt",bg:"#000",fg:"#fff",ring:"#25F4EE",lv:2,logo:"images/tools/tiktok-shop.svg"},{name:"Tokopedia",mark:"T",bg:"#03AC0E",fg:"#fff",lv:2,logo:"images/tools/tokopedia.svg"},{name:"Meta",mark:"\u221E",bg:"#0866FF",fg:"#fff",lv:2,logo:"images/tools/meta.svg"}]
  },
  videos:[
-  {title:"Masjid Istiqlal",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/Lu9yt84iJt4",vertical:true},
-  {title:"Satu dari Keberagaman Bangsa Indonesia",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/kWlyWGPB_1k",vertical:true},
-  {title:"Museum Proklamasi",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/0IabA-SLmiQ",vertical:true},
-  {title:"Menjelajahi Museum Nasional",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/wmU5UUAiAjA",vertical:true},
-  {title:"Trailer Napak Tilas Langsung di Lokasi",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/WK_iifKjfR4",vertical:true},
   {title:"Video Instagram 1",sub:"Instagram",src:"https://www.instagram.com/p/DdLF3wtM_Eu/",vertical:true},
   {title:"Video Instagram 2",sub:"Instagram",src:"https://www.instagram.com/p/DgelGP5veav/",vertical:true},
+  {title:"Satu dari Keberagaman Bangsa Indonesia (2023)",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/Lu9yt84iJt4",vertical:true},
+  {title:"Masjid Istiqlal (2023)",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/kWlyWGPB_1k",vertical:true},
+  {title:"Satu dari Keberagaman Bangsa Indonesia (2023)",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/0IabA-SLmiQ",vertical:true},
+  {title:"Museum Proklamasi (2023)",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/wmU5UUAiAjA",vertical:true},
+  {title:"Trailer Napak Tilas Langsung di Lokasi (2023)",sub:"YouTube Shorts",src:"https://www.youtube.com/shorts/WK_iifKjfR4",vertical:true},
   // {title:"",sub:"",src:"videos/a.mp4 atau link YouTube",poster:"images/cover.jpg",vertical:false}
  ],
  partners:[
@@ -807,6 +808,40 @@ document.addEventListener("click",function(e){var im=e.target.closest&&e.target.
 if(im){zi.src=im.currentSrc||im.src;zi.alt=im.alt;z.className="tzv on "+(im.closest(".tphone")?"hp":"web");z.querySelector(".tzs").scrollTop=0;document.body.style.overflow="hidden";return}
 if(z.classList.contains("on")&&z.contains(e.target)&&e.target.tagName!=="IMG")cl()});
 addEventListener("keydown",function(e){if(e.key==="Escape")cl()})})();
+</script>
+<style>
+/* ===== v14: video bisa digeser langsung ===== */
+#vids{scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#vids::-webkit-scrollbar{display:none}
+#vids.drag{cursor:grabbing;scroll-snap-type:none}
+.vframe{position:relative}
+.vcover{position:absolute;inset:0;width:100%;padding:0;border:0;cursor:inherit;display:grid;place-items:center;overflow:hidden;background:#1e1533}
+.vcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vcover span{position:relative;padding:12px 20px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font:600 14px/1 sans-serif}
+</style>
+<script>
+(function(){
+var v=document.getElementById("vids");if(!v)return;
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(en){
+ var f=en.target;if(en.intersectionRatio<.25&&f.dataset.open){delete f.dataset.open;var i=f.querySelector("iframe");i.src=f.dataset.src;f.appendChild(f.cover)}})},{threshold:[0,.25]}):null;
+v.querySelectorAll("iframe").forEach(function(i){
+ var src=i.getAttribute("src"),yt=src.match(/youtube\.com\/embed\/([\w-]{11})/);
+ var f=document.createElement("div");f.className="vframe";f.dataset.src=src;i.before(f);f.appendChild(i);
+ var c=document.createElement("button");c.type="button";c.className="vcover";
+ var t=f.parentNode.querySelector(".t");c.setAttribute("aria-label","Putar "+(t?t.firstChild.textContent:"video"));
+ c.innerHTML=(yt?'<img alt="" draggable="false" src="https://i.ytimg.com/vi/'+yt[1]+'/hqdefault.jpg">':'')+'<span>\u25B6 '+(yt?'Putar':'Buka video')+'</span>';
+ c.addEventListener("click",function(){f.dataset.open=1;if(yt)i.src=src+"?autoplay=1&playsinline=1";i.allow="autoplay; fullscreen; encrypted-media";i.src=i.src;c.remove()});
+ f.cover=c;f.appendChild(c);if(io)io.observe(f)});
+var down=false,moved=false,x=0,start=0;
+v.addEventListener("pointerdown",function(e){moved=false;if(e.pointerType!=="mouse"||e.button||e.target.closest("video"))return;down=true;x=e.clientX;start=v.scrollLeft});
+addEventListener("pointermove",function(e){if(!down)return;var d=e.clientX-x;if(Math.abs(d)>6){moved=true;v.classList.add("drag")}if(moved)v.scrollLeft=start-d});
+function up(){if(!down)return;down=false;if(!moved)return;
+ var m=v.scrollLeft+v.clientWidth/2,best=null,bd=1e9;v.querySelectorAll(".vid").forEach(function(c){var k=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(k<bd){bd=k;best=c}});
+ v.scrollTo({left:best.offsetLeft-(v.clientWidth-best.offsetWidth)/2,behavior:"smooth"});setTimeout(function(){if(!down)v.classList.remove("drag")},450)}
+addEventListener("pointerup",up);addEventListener("pointercancel",up);
+v.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+v.addEventListener("dragstart",function(e){e.preventDefault()});
+})();
 </script>
 </body>
 </html>
